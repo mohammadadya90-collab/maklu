@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>EXECUTOR</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            background: #000000;
+            width: 100%;
+            min-height: 100vh;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Courier New', 'Fira Code', monospace;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            text-align: center;
+            width: 100%;
+            padding: 20px;
+        }
+
+        /* Tulisan merah di atas tombol */
+        .label-text {
+            color: #ff0000;
+            font-size: 18px;
+            font-family: monospace;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            text-shadow: 0 0 3px #ff0000;
+        }
+
+        /* Input nomor */
+        .input-number {
+            background: transparent;
+            border: 1px solid #ff0000;
+            color: #ff0000;
+            font-size: 20px;
+            padding: 12px 20px;
+            width: 280px;
+            text-align: center;
+            font-family: monospace;
+            margin-bottom: 30px;
+            outline: none;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .input-number:focus {
+            border-color: #ff4444;
+            box-shadow: 0 0 10px #ff0000;
+        }
+
+        .input-number::placeholder {
+            color: #660000;
+        }
+
+        /* Tombol EXECUTOR */
+        .executor-btn {
+            background: transparent;
+            border: 2px solid #ff0000;
+            color: #ff0000;
+            font-size: 28px;
+            font-weight: bold;
+            font-family: monospace;
+            padding: 15px 40px;
+            cursor: pointer;
+            transition: all 0.1s linear;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+
+        .executor-btn:hover {
+            background: #ff0000;
+            color: #000000;
+            box-shadow: 0 0 20px #ff0000;
+        }
+
+        .executor-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* Pesan error/warning */
+        .message {
+            margin-top: 30px;
+            color: #ff4444;
+            font-size: 14px;
+            font-family: monospace;
+            min-height: 50px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="label-text">📱 MASUKAN NOMOR 62XXXXXX</div>
+    
+    <input type="tel" id="phoneNumber" class="input-number" placeholder="6281234567890" maxlength="15">
+    
+    <button class="executor-btn" id="executorBtn">EXECUTOR</button>
+    
+    <div id="message" class="message"></div>
+</div>
+
+<script>
+    const phoneInput = document.getElementById('phoneNumber');
+    const executorBtn = document.getElementById('executorBtn');
+    const messageDiv = document.getElementById('message');
+
+    executorBtn.addEventListener('click', function() {
+        let nomor = phoneInput.value.trim();
+        
+        // Validasi nomor
+        if (nomor === '') {
+            messageDiv.innerHTML = '❌ MASUKAN NOMOR TERLEBIH DAHULU!';
+            messageDiv.style.color = '#ff0000';
+            return;
+        }
+        
+        // Bersihkan nomor (ambil angka saja)
+        let cleanNumber = nomor.replace(/\D/g, '');
+        
+        // Cek apakah mulai dengan 62
+        if (!cleanNumber.startsWith('62')) {
+            messageDiv.innerHTML = '❌ NOMOR HARUS DIMULAI DENGAN 62! CONTOH: 6281234567890';
+            messageDiv.style.color = '#ff0000';
+            return;
+        }
+        
+        if (cleanNumber.length < 10 || cleanNumber.length > 15) {
+            messageDiv.innerHTML = '❌ NOMOR TIDAK VALID! PANJANG NOMOR 10-15 DIGIT SETELAH 62';
+            messageDiv.style.color = '#ff0000';
+            return;
+        }
+        
+        // Jika valid
+        messageDiv.innerHTML = `✅ NOMOR ${cleanNumber} TELAH DIEKSEKUSI!`;
+        messageDiv.style.color = '#00ff00';
+        
+        // Efek tombol
+        executorBtn.style.transform = 'scale(0.96)';
+        setTimeout(() => {
+            executorBtn.style.transform = 'scale(1)';
+        }, 150);
+        
+        // Bisa tambahkan aksi lain di sini sesuai keinginan El manco
+        console.log(`[EXECUTOR] Nomor target: ${cleanNumber}`);
+    });
+    
+    // Enter key juga bisa eksekusi
+    phoneInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            executorBtn.click();
+        }
+    });
+</script>
+</body>
+</html>
